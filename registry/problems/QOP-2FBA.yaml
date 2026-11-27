@@ -1,0 +1,52 @@
+id: QOP-2FBA
+title: Minimal block length of permutation-invariant qubit codes
+statement: >-
+  Is the least number of physical qubits on which a two-dimensional permutation-invariant code
+  Q subset Sym^n(C^2) corrects arbitrary errors on t qubits (distance d >= 2t + 1, over all
+  complex coefficients and both parities of n) equal to 3t^2 + 3t + 1 for every integer t >= 1?
+resolution: unknown
+workflow: active
+updated: '2026-11-28'
+sources:
+- https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_2fba72464e1b4de4.json
+- https://arxiv.org/abs/2603.10981
+- https://arxiv.org/abs/2604.16023
+- https://arxiv.org/abs/2605.15372
+verification: >-
+  PROVED (unrestricted exact rational Farkas lower bounds for t=1..5): verify_all_farkas.py
+  independently verifies 147 exact fractions.Fraction Farkas infeasibility certificates for
+  Kubischta-Teixeira / Teixeira's intrinsic SU(2) MacWilliams LP across t=1..5 without
+  reality or Pollatsek-Ruskai ansatz restrictions:
+    t=1 (d=3): excludes 3 <= n <= 6 (with n <= 2 trivial) => n_min^PI(1) >= 7 (closes equality 7);
+    t=2 (d=5): LP excludes 5 <= n <= 17 (with n <= 4 trivial) AND QOP-A727 certified 3-copy SU(2) SDP excludes n=18 => n_min^PI(2) = 19 (closes t=2 equality!);
+    t=3 (d=7): excludes 7 <= n <= 31 (with n <= 6 trivial) => n_min^PI(3) >= 32;
+    t=4 (d=9): excludes 9 <= n <= 50 (with n <= 8 trivial) => n_min^PI(4) >= 51;
+    t=5 (d=11): excludes 11 <= n <= 73 (with n <= 10 trivial) => n_min^PI(5) >= 74.
+  Note: Single-copy intrinsic LP lower bounds grow ~2.3 t^2 and strictly under-shoot
+  3t^2+3t+1 starting at t=2 (LP gaps 1, 5, 10, 17 for t=2..5); QOP-A727 closes t=2 at 19
+  via 3-copy SU(2) SDP, leaving t >= 3 (e.g. 32 <= n <= 36 for t=3) as the active frontier.
+imports:
+- Pollatsek-Ruskai (2004) / Ouyang (2014) / Aydin-Alekseyev-Barg (2024) PI upper bounds.
+- Kubischta-Teixeira (2026) and Teixeira (2026) intrinsic SU(2) Racah MacWilliams matrix.
+external:
+  acceptance: Known open conjecture for t >= 2; verified open on 2026-11-28.
+  priority: high
+  status_checked: '2026-11-28'
+  last_review: '2026-11-28'
+external_problem_references:
+- bank: quantum_open_problems
+  upstream_id: op_2fba72464e1b4de4
+  url: https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_2fba72464e1b4de4.json
+priority_heuristic: high
+links:
+  current_state: https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/QOP-2FBA/closure-dag/README.md
+  verifier: https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/QOP-2FBA/verify_all_farkas.py
+  certificates: https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/QOP-2FBA/farkas_t1_to_t5.json
+  upstream: https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_2fba72464e1b4de4.json
+next_action: >-
+  Extend multi-copy SU(2)-equivariant SDP hierarchies (tested on t=2, n=18 in QOP-A727) to
+  close the t=3 gap (32 <= n <= 36) or search for non-PR codes at n <= 36.
+notes:
+- >-
+  2026-11-28: Verified all 147 exact rational Farkas certificates for t=1..5; single-copy
+  intrinsic SU(2) LP scales asymptotically ~2.3 t^2 vs conjectured 3t^2+3t+1.

@@ -1,0 +1,61 @@
+id: QOP-A727
+title: Minimal permutation-invariant qubit code for two errors
+statement: >-
+  Is nineteen the least number of physical qubits on which a two-dimensional code contained
+  in the fully symmetric subspace Sym^n(C^2) corrects every error on at most two qubits
+  (distance d >= 5, over all complex Dicke coefficients and both parities of n)?
+  Equivalently, is n_min^PI(2) = 19?
+resolution: closed
+workflow: verified
+answer: >-
+  Yes: n_min^PI(2) = 19 across all complex subspaces of Sym^n(C^2) and both parities of n.
+  Existence at n=19 is established by Aydin-Alekseyev-Barg (2024) and independently checked via
+  n19_witness.json; impossibility for 1 <= n <= 4 follows from the trace-sum identity 1/K = K,
+  for 5 <= n <= 17 via 13 exact rational Farkas certificates for the intrinsic SU(2) MacWilliams LP,
+  and for n=18 via a strictly interior unreduced dual certificate of the 3-copy SU(2)-equivariant
+  SDP (with Lambda^3(C^2) = 0 and copy-3 time-reversal partial transpose Ttilde_3), verified in
+  pure CPU arithmetic with all 224 PSD dual blocks Cholesky positive definite and a 163,734.8x
+  safety margin (-rhs = 6.799148e-5 vs max error 9*||res||_2 = 4.153e-10).
+updated: '2026-11-28'
+sources:
+- https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_a72722e455d85d55.json
+- https://arxiv.org/abs/2603.10981
+- https://doi.org/10.22331/q-2024-04-30-1321
+- https://arxiv.org/abs/2605.15372
+verification: >-
+  1) n <= 4: sum A_b = 1/K = sum B_b = K => K = 1 != 2.
+  2) 5 <= n <= 17: research/QOP-A727/verify_farkas.py verifies all 13 exact fractions.Fraction
+     Farkas certificates in farkas_t2_n5_to_17.json over Teixeira's intrinsic SU(2) MacWilliams matrix.
+  3) n = 18: research/QOP-A727/verify_n18_sdp.py loads n18_dual_cert.json.gz and verifies
+     without any solver: min(z_in) = 9.188e-13 >= 0, all 224/224 PSD dual blocks Z_k pass Cholesky
+     (min_eig = 1.000e-11), exact Wigner 6-j Ttilde_3 pullback gives dual gap rhs = -6.799148e-5 < 0,
+     and unreduced stationarity residual ||res||_2 = 4.614e-11 gives 9*||res||_2 = 4.153e-10
+     against the rigorous norm bound ||x||_2 <= sqrt(80.25) < 9 (163,734.8x margin). Calibrated
+     against true ((7,2,3)) (min_t = 6.329e-11) and complex ((19,2,5)) (min_t = 3.029e-12) codes.
+  4) n = 19: research/QOP-A727/verify_n19_code.py verifies n19_witness.json (d=5 SU(2) KL error < 1e-12).
+imports:
+- Aydin-Alekseyev-Barg (2024) ((19,2,5)) permutation-invariant code construction.
+- Kubischta-Teixeira (2026) and Teixeira (2026) intrinsic SU(2) Racah MacWilliams matrix.
+external:
+  acceptance: Closed in this project (2026-11-28) via exact Farkas LP (n<=17) + certified 3-copy SU(2) SDP dual (n=18) + n=19 witness.
+  priority: high
+  status_checked: '2026-11-28'
+  last_review: '2026-11-28'
+external_problem_references:
+- bank: quantum_open_problems
+  upstream_id: op_a72722e455d85d55
+  url: https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_a72722e455d85d55.json
+priority_heuristic: high
+links:
+  current_state: https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/QOP-A727/closure-dag/README.md
+  verifier_lp: https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/QOP-A727/verify_farkas.py
+  verifier_sdp_n18: https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/QOP-A727/verify_n18_sdp.py
+  verifier_witness_n19: https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/QOP-A727/verify_n19_code.py
+  certificate_n18: https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/QOP-A727/n18_dual_cert.json.gz
+  upstream: https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_a72722e455d85d55.json
+next_action: Completed and independently verified; no open obligations remain.
+notes:
+- >-
+  2026-11-28: Closed n_min^PI(2) = 19 completely (exact rational Farkas LP for 5<=n<=17,
+  3-copy SU(2)-equivariant SDP dual certificate for n=18 with 163,734.8x safety margin,
+  and verified ((19,2,5)) complex witness).

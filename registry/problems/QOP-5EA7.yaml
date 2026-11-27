@@ -1,0 +1,44 @@
+id: QOP-5EA7
+title: Optimal dimension of seven-qubit distance-two codes
+statement: >-
+  For an exact seven-qubit code on (C^2)^{\otimes 7} detecting every single-qubit error
+  (P E P = c_E P for all weight-1 Paulis E, without stabilizer, purity, or CWS restrictions),
+  what is the largest possible code-space dimension K_max^(2)(7,2) in {24, 25, 26}?
+resolution: unknown
+workflow: active
+updated: '2026-11-28'
+sources:
+- https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_5ea7cb9abb281829.json
+- https://arxiv.org/abs/2603.19901
+verification: >-
+  PROVED (Explicit ((7,24,2))_2 construction & exact rational upper bound K <= 80/3):
+  verify_7qubit_d2.py explicitly constructs a non-additive 24-dimensional CWS graph code on
+  7 qubits and verifies all 21 weight-1 Pauli Knill-Laflamme conditions (< 5.07e-17, ortho
+  err 1.11e-16), proving K_max^(2)(7,2) >= 24. Simultaneously, an exact rational Farkas
+  identity 5(B_0-A_0) + (B_1-A_1) - 2 S_0 >= (3K/16 - 5)A_0 + ... certifies K <= 80/3,
+  strictly excluding every integer K >= 27.
+  BOUNDED_CHECKED (GPU manifold search): 128 unconstrained GPU starts for ((7,25,2))_2
+  stalled at positive loss >= 12.584721 (not an impossibility proof).
+imports:
+- Binary quantum MacWilliams identity and Rains unitary shadow S_0 >= 0.
+external:
+  acceptance: Open gap K_max^(2)(7,2) in {24, 25, 26}; verified open on 2026-11-28.
+  priority: high
+  status_checked: '2026-11-28'
+  last_review: '2026-11-28'
+external_problem_references:
+- bank: quantum_open_problems
+  upstream_id: op_5ea7cb9abb281829
+  url: https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_5ea7cb9abb281829.json
+priority_heuristic: high
+links:
+  current_state: https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/QOP-5EA7/closure-dag/README.md
+  verifier: https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/QOP-5EA7/verify_7qubit_d2.py
+  upstream: https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_5ea7cb9abb281829.json
+next_action: >-
+  Test 3-copy Terwilliger SDP bounds on H(7,4) at K=25 and K=26, or run targeted non-CWS
+  structured ansatz searches on (C^2)^{\otimes 7}.
+notes:
+- >-
+  2026-11-28: Verified explicit ((7,24,2))_2 CWS construction (max KL 5.066e-17) and exact
+  closed-form rational Rains shadow proof giving K <= 80/3 (excluding K >= 27).

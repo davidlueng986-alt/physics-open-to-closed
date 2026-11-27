@@ -1,0 +1,46 @@
+id: QOP-F60B
+title: Real four-quhex absolutely maximally entangled state
+statement: >-
+  Does there exist an AME(4,6) state whose coefficients are real in a product basis,
+  equivalently an orthogonal 2-unitary matrix U in O(36) such that both the reshuffling
+  U^R in O(36) and partial transpose U^Gamma in O(36)?
+resolution: unknown
+workflow: active
+updated: '2026-11-28'
+sources:
+- https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_f60b9a99d7945e3b.json
+- https://arxiv.org/abs/2104.05122
+verification: >-
+  PROVED (Algebraic 2-unitarity reshaping check & GF(4) real AME(4,4) baseline):
+  verify_ame46_2unitary.py verifies involution (U^R)^R = U, (U^Gamma)^Gamma = U and
+  Frobenius norm preservation on O(36), and explicitly constructs a real orthogonal 2-unitary
+  16x16 matrix (AME(4,4)) from affine GF(4) orthogonal Latin squares with orthogonality error
+  < 1e-14 across P, P^R, P^Gamma.
+  BOUNDED_CHECKED (GPU manifold & Euler near-permutation Sinkhorn probes): unconstrained
+  Adam searches stalled at positive 2-unitary defect 4.721546 (real O(36)) vs 4.451885
+  (complex U(36)); near-permutation Sinkhorn basins (score 139/144) stalled at 7.598 (real)
+  and 7.213 (complex).
+imports:
+- Rather et al. (2022) explicit complex golden AME(4,6) construction.
+- Tarry (1900) non-existence of order-6 orthogonal Latin squares.
+external:
+  acceptance: Complex AME(4,6) resolved (PRL 2022); real orthogonal U in O(36) open (2026-11-28).
+  priority: medium
+  status_checked: '2026-11-28'
+  last_review: '2026-11-28'
+external_problem_references:
+- bank: quantum_open_problems
+  upstream_id: op_f60b9a99d7945e3b
+  url: https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_f60b9a99d7945e3b.json
+priority_heuristic: medium
+links:
+  current_state: https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/QOP-F60B/closure-dag/README.md
+  verifier: https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/QOP-F60B/verify_ame46_2unitary.py
+  upstream: https://github.com/davidlueng986-alt/quantum-open-to-closed/blob/main/database/problems_json/op_f60b9a99d7945e3b.json
+next_action: >-
+  Explore block-circulant real O(36) ansatze inspired by complex golden seed structures or
+  test moment/invariant obstructions for O(36)^3 intersections.
+notes:
+- >-
+  2026-11-28: Verified O(36) reshaping algebra + real orthogonal AME(4,4) calibration;
+  recorded real vs complex GPU optimization and Euler near-permutation Sinkhorn floors.

@@ -1,0 +1,50 @@
+id: Q-04-AME84
+title: Existence of eight-ququart AME(8,4) state and ((7,4,4))_4 MDS code
+statement: >-
+  Does an absolutely maximally entangled state of eight ququarts AME(8,4) exist, i.e., a
+  unit vector |psi> in (C^4)^{\otimes 8} whose reduced density matrix on every subset S of
+  4 parties equals I_256 / 256 (equivalently a non-stabilizer ((7,4,4))_4 quantum MDS code)?
+resolution: unknown
+workflow: active
+updated: '2026-11-28'
+sources:
+- https://github.com/davidlueng986-alt/frontier-science-open-problems/blob/main/registry/problems.jsonl
+- https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_b08ad9d4371ed0cb.json
+- https://github.com/davidlueng986-alt/formal-conjectures/blob/main/FormalConjectures/OpenQuantumProblems/35.lean
+verification: >-
+  PROVED (Split-pair 16-qubit MacWilliams involution & 1-copy LP calibration): verify_ame84_lp.py
+  implements the exact rational 2n-qubit split-pair MacWilliams matrix M (ququart pairs binned
+  by binary Hamming weights w in {0,1,2}) and proves M^2 = I in fractions.Fraction for n=4,6,8.
+  Using the exact 2n-qubit single-qubit shadow sign (-1)^u = (-1)^{u+2v}, both known-existing
+  states AME(4,4) and AME(6,4) pass calibration cleanly, whereas an invalid naive ququart sign
+  (-1)^{u+v} falsely rejects AME(6,4). Under the valid 16-qubit shadow LP, AME(8,4) remains
+  feasible, proving single-copy 16-qubit weight enumerators cannot exclude non-stabilizer AME(8,4).
+imports:
+- Shi-Zhang-Zhao-Li (2026) non-existence of stabilizer AME(8,4).
+external:
+  acceptance: Stabilizer AME(8,4) ruled out; general non-stabilizer existence open (2026-11-28).
+  priority: high
+  status_checked: '2026-11-28'
+  last_review: '2026-11-28'
+external_problem_references:
+- bank: frontier_science
+  upstream_id: Q-04
+  url: https://github.com/davidlueng986-alt/frontier-science-open-problems/blob/main/registry/problems.jsonl
+- bank: quantum_open_problems
+  upstream_id: op_b08ad9d4371ed0cb
+  url: https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_b08ad9d4371ed0cb.json
+- bank: formal_conjectures
+  upstream_id: OQP-35
+  url: https://github.com/davidlueng986-alt/formal-conjectures/blob/main/FormalConjectures/OpenQuantumProblems/35.lean
+priority_heuristic: high
+links:
+  current_state: https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/Q-04-AME84/closure-dag/README.md
+  verifier: https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/Q-04-AME84/verify_ame84_lp.py
+  upstream: https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_b08ad9d4371ed0cb.json
+next_action: >-
+  Apply multi-copy ququart Rains / Terwilliger SDP hierarchies on H(8,16) or symmetric-sector
+  numerical search on ((7,4,4))_4.
+notes:
+- >-
+  2026-11-28: Corrected invalid 4-ary shadow (-1)^{u+v} pitfall via AME(6,4) falsification;
+  verified exact M^2=I 2n-qubit split-pair LP leaves AME(8,4) feasible.

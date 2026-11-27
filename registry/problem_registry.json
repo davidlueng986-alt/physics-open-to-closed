@@ -1,0 +1,329 @@
+{
+  "project": "PHYSICS-OPEN-TO-CLOSED",
+  "schema_version": 1,
+  "generated_from": "registry/problems/*.yaml and registry/project.yaml; do not edit by hand",
+  "assignments": {},
+  "assignment_rule": "No global default target. Sessions choose genuinely open, checkable problems from the connected physics problem banks, verify current literature status first, and record only results backed by reproducible code, formal proofs, or exact certificates.",
+  "counts": {
+    "problems": 6,
+    "unknown": 5,
+    "closed": 1,
+    "closed_external": 0
+  },
+  "problems": [
+    {
+      "id": "Q-04-AME84",
+      "title": "Existence of eight-ququart AME(8,4) state and ((7,4,4))_4 MDS code",
+      "statement": "Does an absolutely maximally entangled state of eight ququarts AME(8,4) exist, i.e., a unit vector |psi> in (C^4)^{\\otimes 8} whose reduced density matrix on every subset S of 4 parties equals I_256 / 256 (equivalently a non-stabilizer ((7,4,4))_4 quantum MDS code)?",
+      "resolution": "unknown",
+      "workflow": "active",
+      "updated": "2026-11-28",
+      "sources": [
+        "https://github.com/davidlueng986-alt/frontier-science-open-problems/blob/main/registry/problems.jsonl",
+        "https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_b08ad9d4371ed0cb.json",
+        "https://github.com/davidlueng986-alt/formal-conjectures/blob/main/FormalConjectures/OpenQuantumProblems/35.lean"
+      ],
+      "verification": "PROVED (Split-pair 16-qubit MacWilliams involution & 1-copy LP calibration): verify_ame84_lp.py implements the exact rational 2n-qubit split-pair MacWilliams matrix M (ququart pairs binned by binary Hamming weights w in {0,1,2}) and proves M^2 = I in fractions.Fraction for n=4,6,8. Using the exact 2n-qubit single-qubit shadow sign (-1)^u = (-1)^{u+2v}, both known-existing states AME(4,4) and AME(6,4) pass calibration cleanly, whereas an invalid naive ququart sign (-1)^{u+v} falsely rejects AME(6,4). Under the valid 16-qubit shadow LP, AME(8,4) remains feasible, proving single-copy 16-qubit weight enumerators cannot exclude non-stabilizer AME(8,4).",
+      "imports": [
+        "Shi-Zhang-Zhao-Li (2026) non-existence of stabilizer AME(8,4)."
+      ],
+      "external": {
+        "acceptance": "Stabilizer AME(8,4) ruled out; general non-stabilizer existence open (2026-11-28).",
+        "priority": "high",
+        "status_checked": "2026-11-28",
+        "last_review": "2026-11-28"
+      },
+      "external_problem_references": [
+        {
+          "bank": "frontier_science",
+          "upstream_id": "Q-04",
+          "url": "https://github.com/davidlueng986-alt/frontier-science-open-problems/blob/main/registry/problems.jsonl"
+        },
+        {
+          "bank": "quantum_open_problems",
+          "upstream_id": "op_b08ad9d4371ed0cb",
+          "url": "https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_b08ad9d4371ed0cb.json"
+        },
+        {
+          "bank": "formal_conjectures",
+          "upstream_id": "OQP-35",
+          "url": "https://github.com/davidlueng986-alt/formal-conjectures/blob/main/FormalConjectures/OpenQuantumProblems/35.lean"
+        }
+      ],
+      "priority_heuristic": "high",
+      "links": {
+        "current_state": "https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/Q-04-AME84/closure-dag/README.md",
+        "verifier": "https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/Q-04-AME84/verify_ame84_lp.py",
+        "upstream": "https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_b08ad9d4371ed0cb.json"
+      },
+      "next_action": "Apply multi-copy ququart Rains / Terwilliger SDP hierarchies on H(8,16) or symmetric-sector numerical search on ((7,4,4))_4.",
+      "notes": [
+        "2026-11-28: Corrected invalid 4-ary shadow (-1)^{u+v} pitfall via AME(6,4) falsification; verified exact M^2=I 2n-qubit split-pair LP leaves AME(8,4) feasible."
+      ]
+    },
+    {
+      "id": "QOP-2FBA",
+      "title": "Minimal block length of permutation-invariant qubit codes",
+      "statement": "Is the least number of physical qubits on which a two-dimensional permutation-invariant code Q subset Sym^n(C^2) corrects arbitrary errors on t qubits (distance d >= 2t + 1, over all complex coefficients and both parities of n) equal to 3t^2 + 3t + 1 for every integer t >= 1?",
+      "resolution": "unknown",
+      "workflow": "active",
+      "updated": "2026-11-28",
+      "sources": [
+        "https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_2fba72464e1b4de4.json",
+        "https://arxiv.org/abs/2603.10981",
+        "https://arxiv.org/abs/2604.16023",
+        "https://arxiv.org/abs/2605.15372"
+      ],
+      "verification": "PROVED (unrestricted exact rational Farkas lower bounds for t=1..5): verify_all_farkas.py independently verifies 147 exact fractions.Fraction Farkas infeasibility certificates for Kubischta-Teixeira / Teixeira's intrinsic SU(2) MacWilliams LP across t=1..5 without reality or Pollatsek-Ruskai ansatz restrictions:\n  t=1 (d=3): excludes 3 <= n <= 6 (with n <= 2 trivial) => n_min^PI(1) >= 7 (closes equality 7);\n  t=2 (d=5): LP excludes 5 <= n <= 17 (with n <= 4 trivial) AND QOP-A727 certified 3-copy SU(2) SDP excludes n=18 => n_min^PI(2) = 19 (closes t=2 equality!);\n  t=3 (d=7): excludes 7 <= n <= 31 (with n <= 6 trivial) => n_min^PI(3) >= 32;\n  t=4 (d=9): excludes 9 <= n <= 50 (with n <= 8 trivial) => n_min^PI(4) >= 51;\n  t=5 (d=11): excludes 11 <= n <= 73 (with n <= 10 trivial) => n_min^PI(5) >= 74.\nNote: Single-copy intrinsic LP lower bounds grow ~2.3 t^2 and strictly under-shoot 3t^2+3t+1 starting at t=2 (LP gaps 1, 5, 10, 17 for t=2..5); QOP-A727 closes t=2 at 19 via 3-copy SU(2) SDP, leaving t >= 3 (e.g. 32 <= n <= 36 for t=3) as the active frontier.",
+      "imports": [
+        "Pollatsek-Ruskai (2004) / Ouyang (2014) / Aydin-Alekseyev-Barg (2024) PI upper bounds.",
+        "Kubischta-Teixeira (2026) and Teixeira (2026) intrinsic SU(2) Racah MacWilliams matrix."
+      ],
+      "external": {
+        "acceptance": "Known open conjecture for t >= 2; verified open on 2026-11-28.",
+        "priority": "high",
+        "status_checked": "2026-11-28",
+        "last_review": "2026-11-28"
+      },
+      "external_problem_references": [
+        {
+          "bank": "quantum_open_problems",
+          "upstream_id": "op_2fba72464e1b4de4",
+          "url": "https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_2fba72464e1b4de4.json"
+        }
+      ],
+      "priority_heuristic": "high",
+      "links": {
+        "current_state": "https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/QOP-2FBA/closure-dag/README.md",
+        "verifier": "https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/QOP-2FBA/verify_all_farkas.py",
+        "certificates": "https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/QOP-2FBA/farkas_t1_to_t5.json",
+        "upstream": "https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_2fba72464e1b4de4.json"
+      },
+      "next_action": "Extend multi-copy SU(2)-equivariant SDP hierarchies (tested on t=2, n=18 in QOP-A727) to close the t=3 gap (32 <= n <= 36) or search for non-PR codes at n <= 36.",
+      "notes": [
+        "2026-11-28: Verified all 147 exact rational Farkas certificates for t=1..5; single-copy intrinsic SU(2) LP scales asymptotically ~2.3 t^2 vs conjectured 3t^2+3t+1."
+      ]
+    },
+    {
+      "id": "QOP-5EA7",
+      "title": "Optimal dimension of seven-qubit distance-two codes",
+      "statement": "For an exact seven-qubit code on (C^2)^{\\otimes 7} detecting every single-qubit error (P E P = c_E P for all weight-1 Paulis E, without stabilizer, purity, or CWS restrictions), what is the largest possible code-space dimension K_max^(2)(7,2) in {24, 25, 26}?",
+      "resolution": "unknown",
+      "workflow": "active",
+      "updated": "2026-11-28",
+      "sources": [
+        "https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_5ea7cb9abb281829.json",
+        "https://arxiv.org/abs/2603.19901"
+      ],
+      "verification": "PROVED (Explicit ((7,24,2))_2 construction & exact rational upper bound K <= 80/3): verify_7qubit_d2.py explicitly constructs a non-additive 24-dimensional CWS graph code on 7 qubits and verifies all 21 weight-1 Pauli Knill-Laflamme conditions (< 5.07e-17, ortho err 1.11e-16), proving K_max^(2)(7,2) >= 24. Simultaneously, an exact rational Farkas identity 5(B_0-A_0) + (B_1-A_1) - 2 S_0 >= (3K/16 - 5)A_0 + ... certifies K <= 80/3, strictly excluding every integer K >= 27. BOUNDED_CHECKED (GPU manifold search): 128 unconstrained GPU starts for ((7,25,2))_2 stalled at positive loss >= 12.584721 (not an impossibility proof).",
+      "imports": [
+        "Binary quantum MacWilliams identity and Rains unitary shadow S_0 >= 0."
+      ],
+      "external": {
+        "acceptance": "Open gap K_max^(2)(7,2) in {24, 25, 26}; verified open on 2026-11-28.",
+        "priority": "high",
+        "status_checked": "2026-11-28",
+        "last_review": "2026-11-28"
+      },
+      "external_problem_references": [
+        {
+          "bank": "quantum_open_problems",
+          "upstream_id": "op_5ea7cb9abb281829",
+          "url": "https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_5ea7cb9abb281829.json"
+        }
+      ],
+      "priority_heuristic": "high",
+      "links": {
+        "current_state": "https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/QOP-5EA7/closure-dag/README.md",
+        "verifier": "https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/QOP-5EA7/verify_7qubit_d2.py",
+        "upstream": "https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_5ea7cb9abb281829.json"
+      },
+      "next_action": "Test 3-copy Terwilliger SDP bounds on H(7,4) at K=25 and K=26, or run targeted non-CWS structured ansatz searches on (C^2)^{\\otimes 7}.",
+      "notes": [
+        "2026-11-28: Verified explicit ((7,24,2))_2 CWS construction (max KL 5.066e-17) and exact closed-form rational Rains shadow proof giving K <= 80/3 (excluding K >= 27)."
+      ]
+    },
+    {
+      "id": "QOP-4765",
+      "title": "Existence of a ((7,3,3))_2 qubit code",
+      "statement": "Does a qubit quantum error-correcting code with parameters ((7,3,3))_2 exist, that is, a three-dimensional subspace of (C^2)^{\\otimes 7} with projector P = P^dagger = P^2, Tr(P) = 3, satisfying Knill-Laflamme P E P = (Tr(PE)/3) P for every Pauli E in {I,X,Y,Z}^{\\otimes 7} with 1 <= wt(E) <= 2 (without stabilizer or CWS assumptions)? Equivalently, is K_max(7,3) >= 3?",
+      "resolution": "unknown",
+      "workflow": "active",
+      "updated": "2026-11-28",
+      "sources": [
+        "https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_4765bc6f2ac91d46.json",
+        "https://arxiv.org/abs/quant-ph/9601029"
+      ],
+      "verification": "PROVED (Steane construction & 1-copy LP): verify_7qubit_lp.py explicitly verifies the Steane ((7,2,3))_2 code against all 210 weight-1 and weight-2 Pauli Knill-Laflamme conditions (error <= 3.134e-17, proving K_max(7,3) >= 2), establishes the exact binary quantum MacWilliams + Rains unitary shadow 1-copy LP bound K_max(7,3) <= 10/3 via exact Fraction Farkas exclusion of K >= 4, and confirms K=3 remains 1-copy LP-feasible. BOUNDED_CHECKED (GPU manifold & symmetry search): 256 unconstrained GPU starts stalled at loss >= 1.1027274; an exhaustive search across all 13 Z_7-inequivalent cyclic eigenspace triples (k1,k2,k3) stalled strictly positive on every sector (best sector (0,1,6) at 1.097817; remaining 12 sectors >= 1.805).",
+      "imports": [
+        "Steane [[7,1,3]] code construction (K_max(7,3) >= 2).",
+        "Binary quantum MacWilliams identity and Rains unitary shadow enumerator."
+      ],
+      "external": {
+        "acceptance": "Known open question (K_max(7,3) in {2, 3}); verified open on 2026-11-28.",
+        "priority": "high",
+        "status_checked": "2026-11-28",
+        "last_review": "2026-11-28"
+      },
+      "external_problem_references": [
+        {
+          "bank": "quantum_open_problems",
+          "upstream_id": "op_4765bc6f2ac91d46",
+          "url": "https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_4765bc6f2ac91d46.json"
+        }
+      ],
+      "priority_heuristic": "high",
+      "links": {
+        "current_state": "https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/QOP-4765/closure-dag/README.md",
+        "verifier": "https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/QOP-4765/verify_7qubit_lp.py",
+        "gpu_search": "https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/QOP-4765/search_z7_gpu.py",
+        "upstream": "https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_4765bc6f2ac91d46.json"
+      },
+      "next_action": "Formulate the multi-copy Terwilliger SDP on the 7-qubit binary Hamming scheme H(7,4) to test whether K=3 is infeasible at the 2-copy/3-copy hierarchy level.",
+      "notes": [
+        "2026-11-28: Verified Steane ((7,2,3))_2 and 1-copy LP exact ceiling 10/3; exhausted all 13 Z_7 cyclic eigenspace sectors on GPU without finding a zero-loss subspace (min >= 1.0978)."
+      ]
+    },
+    {
+      "id": "QOP-F60B",
+      "title": "Real four-quhex absolutely maximally entangled state",
+      "statement": "Does there exist an AME(4,6) state whose coefficients are real in a product basis, equivalently an orthogonal 2-unitary matrix U in O(36) such that both the reshuffling U^R in O(36) and partial transpose U^Gamma in O(36)?",
+      "resolution": "unknown",
+      "workflow": "active",
+      "updated": "2026-11-28",
+      "sources": [
+        "https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_f60b9a99d7945e3b.json",
+        "https://arxiv.org/abs/2104.05122"
+      ],
+      "verification": "PROVED (Algebraic 2-unitarity reshaping check & GF(4) real AME(4,4) baseline): verify_ame46_2unitary.py verifies involution (U^R)^R = U, (U^Gamma)^Gamma = U and Frobenius norm preservation on O(36), and explicitly constructs a real orthogonal 2-unitary 16x16 matrix (AME(4,4)) from affine GF(4) orthogonal Latin squares with orthogonality error < 1e-14 across P, P^R, P^Gamma. BOUNDED_CHECKED (GPU manifold & Euler near-permutation Sinkhorn probes): unconstrained Adam searches stalled at positive 2-unitary defect 4.721546 (real O(36)) vs 4.451885 (complex U(36)); near-permutation Sinkhorn basins (score 139/144) stalled at 7.598 (real) and 7.213 (complex).",
+      "imports": [
+        "Rather et al. (2022) explicit complex golden AME(4,6) construction.",
+        "Tarry (1900) non-existence of order-6 orthogonal Latin squares."
+      ],
+      "external": {
+        "acceptance": "Complex AME(4,6) resolved (PRL 2022); real orthogonal U in O(36) open (2026-11-28).",
+        "priority": "medium",
+        "status_checked": "2026-11-28",
+        "last_review": "2026-11-28"
+      },
+      "external_problem_references": [
+        {
+          "bank": "quantum_open_problems",
+          "upstream_id": "op_f60b9a99d7945e3b",
+          "url": "https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_f60b9a99d7945e3b.json"
+        }
+      ],
+      "priority_heuristic": "medium",
+      "links": {
+        "current_state": "https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/QOP-F60B/closure-dag/README.md",
+        "verifier": "https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/QOP-F60B/verify_ame46_2unitary.py",
+        "upstream": "https://github.com/davidlueng986-alt/quantum-open-to-closed/blob/main/database/problems_json/op_f60b9a99d7945e3b.json"
+      },
+      "next_action": "Explore block-circulant real O(36) ansatze inspired by complex golden seed structures or test moment/invariant obstructions for O(36)^3 intersections.",
+      "notes": [
+        "2026-11-28: Verified O(36) reshaping algebra + real orthogonal AME(4,4) calibration; recorded real vs complex GPU optimization and Euler near-permutation Sinkhorn floors."
+      ]
+    },
+    {
+      "id": "QOP-A727",
+      "title": "Minimal permutation-invariant qubit code for two errors",
+      "statement": "Is nineteen the least number of physical qubits on which a two-dimensional code contained in the fully symmetric subspace Sym^n(C^2) corrects every error on at most two qubits (distance d >= 5, over all complex Dicke coefficients and both parities of n)? Equivalently, is n_min^PI(2) = 19?",
+      "resolution": "closed",
+      "workflow": "verified",
+      "answer": "Yes: n_min^PI(2) = 19 across all complex subspaces of Sym^n(C^2) and both parities of n. Existence at n=19 is established by Aydin-Alekseyev-Barg (2024) and independently checked via n19_witness.json; impossibility for 1 <= n <= 4 follows from the trace-sum identity 1/K = K, for 5 <= n <= 17 via 13 exact rational Farkas certificates for the intrinsic SU(2) MacWilliams LP, and for n=18 via a strictly interior unreduced dual certificate of the 3-copy SU(2)-equivariant SDP (with Lambda^3(C^2) = 0 and copy-3 time-reversal partial transpose Ttilde_3), verified in pure CPU arithmetic with all 224 PSD dual blocks Cholesky positive definite and a 163,734.8x safety margin (-rhs = 6.799148e-5 vs max error 9*||res||_2 = 4.153e-10).",
+      "updated": "2026-11-28",
+      "sources": [
+        "https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_a72722e455d85d55.json",
+        "https://arxiv.org/abs/2603.10981",
+        "https://doi.org/10.22331/q-2024-04-30-1321",
+        "https://arxiv.org/abs/2605.15372"
+      ],
+      "verification": "1) n <= 4: sum A_b = 1/K = sum B_b = K => K = 1 != 2. 2) 5 <= n <= 17: research/QOP-A727/verify_farkas.py verifies all 13 exact fractions.Fraction\n   Farkas certificates in farkas_t2_n5_to_17.json over Teixeira's intrinsic SU(2) MacWilliams matrix.\n3) n = 18: research/QOP-A727/verify_n18_sdp.py loads n18_dual_cert.json.gz and verifies\n   without any solver: min(z_in) = 9.188e-13 >= 0, all 224/224 PSD dual blocks Z_k pass Cholesky\n   (min_eig = 1.000e-11), exact Wigner 6-j Ttilde_3 pullback gives dual gap rhs = -6.799148e-5 < 0,\n   and unreduced stationarity residual ||res||_2 = 4.614e-11 gives 9*||res||_2 = 4.153e-10\n   against the rigorous norm bound ||x||_2 <= sqrt(80.25) < 9 (163,734.8x margin). Calibrated\n   against true ((7,2,3)) (min_t = 6.329e-11) and complex ((19,2,5)) (min_t = 3.029e-12) codes.\n4) n = 19: research/QOP-A727/verify_n19_code.py verifies n19_witness.json (d=5 SU(2) KL error < 1e-12).",
+      "imports": [
+        "Aydin-Alekseyev-Barg (2024) ((19,2,5)) permutation-invariant code construction.",
+        "Kubischta-Teixeira (2026) and Teixeira (2026) intrinsic SU(2) Racah MacWilliams matrix."
+      ],
+      "external": {
+        "acceptance": "Closed in this project (2026-11-28) via exact Farkas LP (n<=17) + certified 3-copy SU(2) SDP dual (n=18) + n=19 witness.",
+        "priority": "high",
+        "status_checked": "2026-11-28",
+        "last_review": "2026-11-28"
+      },
+      "external_problem_references": [
+        {
+          "bank": "quantum_open_problems",
+          "upstream_id": "op_a72722e455d85d55",
+          "url": "https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_a72722e455d85d55.json"
+        }
+      ],
+      "priority_heuristic": "high",
+      "links": {
+        "current_state": "https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/QOP-A727/closure-dag/README.md",
+        "verifier_lp": "https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/QOP-A727/verify_farkas.py",
+        "verifier_sdp_n18": "https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/QOP-A727/verify_n18_sdp.py",
+        "verifier_witness_n19": "https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/QOP-A727/verify_n19_code.py",
+        "certificate_n18": "https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/QOP-A727/n18_dual_cert.json.gz",
+        "upstream": "https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_a72722e455d85d55.json"
+      },
+      "next_action": "Completed and independently verified; no open obligations remain.",
+      "notes": [
+        "2026-11-28: Closed n_min^PI(2) = 19 completely (exact rational Farkas LP for 5<=n<=17, 3-copy SU(2)-equivariant SDP dual certificate for n=18 with 163,734.8x safety margin, and verified ((19,2,5)) complex witness)."
+      ]
+    }
+  ],
+  "pools": [
+    {
+      "id": "FRONTIER-SCIENCE-OPEN-PROBLEMS",
+      "source": "https://github.com/davidlueng986-alt/frontier-science-open-problems",
+      "description": "Unified registry (93 pure-compute + 28 pure-theory + 8 forked upstream banks)."
+    },
+    {
+      "id": "QUANTUM-OPEN-PROBLEMS",
+      "source": "https://github.com/davidlueng986-alt/quantum-open-problems",
+      "description": "QIQCOP Zoo curated quantum information and quantum computation open problems."
+    },
+    {
+      "id": "OPEN-PHYSICS-PROBLEMS",
+      "source": "https://github.com/davidlueng986-alt/open-physics-problems",
+      "description": "112 open physics problems tagged by epistemology and agentic tractability."
+    },
+    {
+      "id": "OPEN-PROBLEMS-PDE-PHYSICS",
+      "source": "https://github.com/davidlueng986-alt/open-problems-pde-physics",
+      "description": "26 open problems in PDEs, statistical physics, and transport theory."
+    },
+    {
+      "id": "FORMAL-CONJECTURES-OQP",
+      "source": "https://github.com/davidlueng986-alt/formal-conjectures/tree/main/FormalConjectures/OpenQuantumProblems",
+      "description": "Lean 4 formalizations of Open Quantum Problems (#13,"
+    }
+  ],
+  "pools_note": "Intake pools are upstream banks; check literature status and exact problem quantifiers before claiming open status or narrowing bounds.",
+  "candidates": [
+    {
+      "id": "QOP-A727",
+      "note": "Minimal permutation-invariant qubit code for two errors (CLOSED n_min^PI(2) = 19)."
+    },
+    {
+      "id": "QOP-2FBA",
+      "note": "Minimal block length of permutation-invariant qubit codes (n_min^PI(t) = 3t^2+3t+1?)."
+    },
+    {
+      "id": "QOP-4765",
+      "note": "Existence of a ((7,3,3))_2 qubit code (K_max(7,3) in {2,3})."
+    },
+    {
+      "id": "QOP-5EA7",
+      "note": "Optimal dimension of seven-qubit distance-two codes (K_max(7,2) in {24,25,26})."
+    },
+    {
+      "id": "Q-04-AME84",
+      "note": "Existence of eight-ququart AME(8,4) state / ((7,4,4))_4 MDS code."
+    },
+    {
+      "id": "QOP-F60B",
+      "note": "Real four-quhex AME(4,6) state / orthogonal 2-unitary matrix of order 36."
+    }
+  ],
+  "candidates_note": "Active research candidates selected from connected physics problem banks."
+}

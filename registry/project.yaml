@@ -1,0 +1,41 @@
+project: PHYSICS-OPEN-TO-CLOSED
+schema_version: 1
+created: '2026-11-28'
+assignments: {}
+assignment_rule: >-
+  No global default target. Sessions choose genuinely open, checkable problems from the
+  connected physics problem banks, verify current literature status first, and record
+  only results backed by reproducible code, formal proofs, or exact certificates.
+pools:
+- id: FRONTIER-SCIENCE-OPEN-PROBLEMS
+  source: https://github.com/davidlueng986-alt/frontier-science-open-problems
+  description: Unified registry (93 pure-compute + 28 pure-theory + 8 forked upstream banks).
+- id: QUANTUM-OPEN-PROBLEMS
+  source: https://github.com/davidlueng986-alt/quantum-open-problems
+  description: QIQCOP Zoo curated quantum information and quantum computation open problems.
+- id: OPEN-PHYSICS-PROBLEMS
+  source: https://github.com/davidlueng986-alt/open-physics-problems
+  description: 112 open physics problems tagged by epistemology and agentic tractability.
+- id: OPEN-PROBLEMS-PDE-PHYSICS
+  source: https://github.com/davidlueng986-alt/open-problems-pde-physics
+  description: 26 open problems in PDEs, statistical physics, and transport theory.
+- id: FORMAL-CONJECTURES-OQP
+  source: https://github.com/davidlueng986-alt/formal-conjectures/tree/main/FormalConjectures/OpenQuantumProblems
+  description: Lean 4 formalizations of Open Quantum Problems (#13, #23, #35).
+pools_note: >-
+  Intake pools are upstream banks; check literature status and exact problem quantifiers
+  before claiming open status or narrowing bounds.
+candidates:
+- id: QOP-A727
+  note: Minimal permutation-invariant qubit code for two errors (CLOSED n_min^PI(2) = 19).
+- id: QOP-2FBA
+  note: Minimal block length of permutation-invariant qubit codes (n_min^PI(t) = 3t^2+3t+1?).
+- id: QOP-4765
+  note: Existence of a ((7,3,3))_2 qubit code (K_max(7,3) in {2,3}).
+- id: QOP-5EA7
+  note: Optimal dimension of seven-qubit distance-two codes (K_max(7,2) in {24,25,26}).
+- id: Q-04-AME84
+  note: Existence of eight-ququart AME(8,4) state / ((7,4,4))_4 MDS code.
+- id: QOP-F60B
+  note: Real four-quhex AME(4,6) state / orthogonal 2-unitary matrix of order 36.
+candidates_note: Active research candidates selected from connected physics problem banks.

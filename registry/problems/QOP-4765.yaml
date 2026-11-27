@@ -1,0 +1,48 @@
+id: QOP-4765
+title: Existence of a ((7,3,3))_2 qubit code
+statement: >-
+  Does a qubit quantum error-correcting code with parameters ((7,3,3))_2 exist,
+  that is, a three-dimensional subspace of (C^2)^{\otimes 7} with projector P = P^dagger = P^2,
+  Tr(P) = 3, satisfying Knill-Laflamme P E P = (Tr(PE)/3) P for every Pauli E in {I,X,Y,Z}^{\otimes 7}
+  with 1 <= wt(E) <= 2 (without stabilizer or CWS assumptions)? Equivalently, is K_max(7,3) >= 3?
+resolution: unknown
+workflow: active
+updated: '2026-11-28'
+sources:
+- https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_4765bc6f2ac91d46.json
+- https://arxiv.org/abs/quant-ph/9601029
+verification: >-
+  PROVED (Steane construction & 1-copy LP): verify_7qubit_lp.py explicitly verifies the Steane
+  ((7,2,3))_2 code against all 210 weight-1 and weight-2 Pauli Knill-Laflamme conditions
+  (error <= 3.134e-17, proving K_max(7,3) >= 2), establishes the exact binary quantum
+  MacWilliams + Rains unitary shadow 1-copy LP bound K_max(7,3) <= 10/3 via exact Fraction
+  Farkas exclusion of K >= 4, and confirms K=3 remains 1-copy LP-feasible.
+  BOUNDED_CHECKED (GPU manifold & symmetry search): 256 unconstrained GPU starts stalled at
+  loss >= 1.1027274; an exhaustive search across all 13 Z_7-inequivalent cyclic eigenspace
+  triples (k1,k2,k3) stalled strictly positive on every sector (best sector (0,1,6) at
+  1.097817; remaining 12 sectors >= 1.805).
+imports:
+- Steane [[7,1,3]] code construction (K_max(7,3) >= 2).
+- Binary quantum MacWilliams identity and Rains unitary shadow enumerator.
+external:
+  acceptance: Known open question (K_max(7,3) in {2, 3}); verified open on 2026-11-28.
+  priority: high
+  status_checked: '2026-11-28'
+  last_review: '2026-11-28'
+external_problem_references:
+- bank: quantum_open_problems
+  upstream_id: op_4765bc6f2ac91d46
+  url: https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_4765bc6f2ac91d46.json
+priority_heuristic: high
+links:
+  current_state: https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/QOP-4765/closure-dag/README.md
+  verifier: https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/QOP-4765/verify_7qubit_lp.py
+  gpu_search: https://github.com/davidlueng986-alt/physics-open-to-closed/blob/main/research/QOP-4765/search_z7_gpu.py
+  upstream: https://github.com/davidlueng986-alt/quantum-open-problems/blob/main/database/problems_json/op_4765bc6f2ac91d46.json
+next_action: >-
+  Formulate the multi-copy Terwilliger SDP on the 7-qubit binary Hamming scheme H(7,4) to test
+  whether K=3 is infeasible at the 2-copy/3-copy hierarchy level.
+notes:
+- >-
+  2026-11-28: Verified Steane ((7,2,3))_2 and 1-copy LP exact ceiling 10/3; exhausted all 13 Z_7
+  cyclic eigenspace sectors on GPU without finding a zero-loss subspace (min >= 1.0978).
