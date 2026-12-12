@@ -1,0 +1,370 @@
+\documentclass[a4paper,twocolumn,11pt,unpublished]{quantumarticle}
+\pdfoutput=1
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\sym}{sym}
+
+\begin{document}
+
+\title{The Minimal Block Length of Two-Error-Correcting Permutation-Invariant Qubit Codes is Nineteen}
+
+\author{Wan Yiu David Liang}
+\email{davidliang986@gmail.com}
+\affiliation{Independent Researcher}
+
+\date{December 12, 2026}
+
+\maketitle
+
+\begin{abstract}
+We determine the exact minimal number of physical qubits required to encode a single logical qubit ($K=2$) in a permutation-invariant (PI) quantum error-correcting code $\mathcal{Q} \subseteq \Sym^n(\mathbb{C}^2)$ capable of correcting arbitrary errors on up to $t=2$ qubits (distance $d \ge 5$). Without assuming real Dicke coefficients, Pollatsek--Ruskai structure, or any parity restriction on $n$, we prove that $n_{\min}^{\mathrm{PI}}(2) = 19$, resolving open problem \texttt{QOP-A727} (\texttt{op\_a72722e455d85d55}) and confirming the $t=2$ case of the Bond--Min\'a\v{r}--Ozols--Safavi-Naini--Visnevskyi conjecture $n_{\min}^{\mathrm{PI}}(t) = 3t^2 + 3t + 1$. Existence at $n=19$ is established by the Aydin--Alekseyev--Barg construction and independently checked via an explicit complex $((19,2,5))$ witness. For impossibility at $n \le 18$, we combine three complementary, independently checkable proofs: (i) an elementary trace-sum contradiction for $1 \le n \le 4$; (ii) 13 exact rational Farkas infeasibility certificates over $\mathbb{Q}$ for Teixeira's intrinsic $\SU(2)$ Racah MacWilliams linear program covering $5 \le n \le 17$; and (iii) a strictly interior unreduced dual certificate for a 3-copy $\SU(2)$-equivariant semidefinite program (SDP) at $n=18$ incorporating the exterior-power vanishing $\Lambda^3(\mathbb{C}^2) = 0$ and the copy-3 time-reversal partial transpose $\widetilde{T}_3$ via Wigner $6j$ recoupling. Using an a priori Euclidean norm bound $\|x\|_2 \le \sqrt{80.25} < 9$ on the physical 3-copy moment tuple and an explicit IEEE-754 backward-error audit (Cholesky residuals and 50-digit exact Racah $6j$ verification), all 224 positive-semidefinite dual blocks are certified strictly positive definite and the dual contradiction holds with a $163{,}734.8\times$ nominal safety margin.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Permutation-invariant (PI) quantum error-correcting codes live inside the completely symmetric subspace $\Sym^n(\mathbb{C}^2) \cong \mathbb{C}^{n+1}$ of $n$ physical qubits, spanned by the Dicke states $\{|w\rangle\}_{w=0}^n$. Introduced by Pollatsek and Ruskai~\cite{Pollatsek2004permutationally} and developed into systematic families by Ouyang~\cite{Ouyang2014permutation} and Aydin, Alekseyev, and Barg~\cite{Aydin2024familyof}, PI codes naturally protect against both arbitrary $t$-qubit Pauli errors and $2t$ deletion errors, and arise as ground spaces of collective spin Hamiltonians.
+
+A central open question in the theory of PI codes is the minimal block length $n_{\min}^{\mathrm{PI}}(t)$ for which there exists a two-dimensional complex subspace $\mathcal{Q} \subseteq \Sym^n(\mathbb{C}^2)$ ($K=2$) of quantum distance $d(\mathcal{Q}) \ge 2t+1$. For single-error correction ($t=1$, $d=3$), Pollatsek and Ruskai~\cite{Pollatsek2004permutationally} constructed a $((7,2,3))$ PI code, and Kubischta and Teixeira~\cite{Kubischta2026macwilliams} established $n_{\min}^{\mathrm{PI}}(1) = 7$. For general $t \ge 1$, Bond, Min\'a\v{r}, Ozols, Safavi-Naini, and Visnevskyi~\cite{Bond2026permutation} conjectured (Conjecture~3.1) that
+\begin{equation}
+  n_{\min}^{\mathrm{PI}}(t) = 3t^2 + 3t + 1 = \frac{3d^2 + 1}{4}.
+\end{equation}
+For $t=2$ ($d=5$), Aydin, Alekseyev, and Barg~\cite{Aydin2024familyof} constructed an explicit $((19,2,5))$ PI code, establishing $n_{\min}^{\mathrm{PI}}(2) \le 19$. However, ruling out all complex subspaces $\mathcal{Q} \subseteq \Sym^n(\mathbb{C}^2)$ of dimension $K=2$ and distance $d \ge 5$ for every $n \le 18$---including arbitrary complex Dicke coefficients and even block lengths---remained open (catalogued as \texttt{QOP-A727} / \texttt{op\_a72722e455d85d55}).
+
+In this work we completely resolve this question.
+
+\begin{theorem}[Main Result]
+\label{thm:main}
+Let $n_{\min}^{\mathrm{PI}}(2)$ denote the smallest integer $n \ge 1$ such that $\Sym^n(\mathbb{C}^2)$ contains a two-dimensional complex subspace $\mathcal{Q}$ of quantum distance $d(\mathcal{Q}) \ge 5$. Then
+\begin{equation}
+  n_{\min}^{\mathrm{PI}}(2) = 19.
+\end{equation}
+\end{theorem}
+
+The proof of Theorem~\ref{thm:main} is organized into four regimes summarized in Table~\ref{tab:summary}. Importantly, the intrinsic 1-copy $\SU(2)$ MacWilliams linear program of Kubischta and Teixeira~\cite{Kubischta2026macwilliams,Teixeira2026orthogonal} rules out $5 \le n \le 17$ via exact rational Farkas certificates, but becomes feasible at $n = 18$. Closing the final gap at $n = 18$ requires passing to a 3-copy $\SU(2)$-equivariant semidefinite program (SDP) that exploits the rank constraint $\Lambda^3(\mathbb{C}^2) = 0$ and the copy-3 time-reversal partial transpose $\widetilde{T}_3$.
+
+\begin{table}[t]
+\centering
+\caption{Complete proof architecture for $n_{\min}^{\mathrm{PI}}(2) = 19$ ($K=2$, $d=5$, unrestricted complex $\mathcal{Q} \subseteq \Sym^n(\mathbb{C}^2)$).}
+\label{tab:summary}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Regime & Method & Verification \\
+\midrule
+$1 \le n \le 4$ & Trace-sum identity & Analytic (Prop.~\ref{prop:small-n}) \\
+$5 \le n \le 17$ & Intrinsic $\SU(2)$ LP & Exact $\mathbb{Q}$ Farkas (13 certs) \\
+$n = 18$ & 3-copy $\SU(2)$ SDP & 224 PD blocks, $163{,}734.8\times$ margin \\
+$n = 19$ & AAB24~\cite{Aydin2024familyof} + witness & 24 KL ops, err $< 10^{-12}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Preliminaries: $\SU(2)$ Representation Theory and Weight Enumerators}
+\label{sec:prelim}
+
+The symmetric subspace $\Sym^n(\mathbb{C}^2)$ carries the irreducible spin-$j$ representation $V_j$ of $\SU(2)$ with $j = n/2$ and dimension $\dim V_j = n+1$. In the orthonormal Dicke basis $\{|w\rangle\}_{w=0}^n$ (where $|w\rangle$ is the normalized equal superposition of computational basis states of Hamming weight $w$), the collective angular momentum generators act as
+\begin{align}
+  J_z |w\rangle &= (w - j)|w\rangle, \\
+  J_+ |w\rangle &= \sqrt{(n-w)(w+1)}\,|w+1\rangle, \quad J_- = J_+^\dagger.
+\end{align}
+
+Under the conjugation action of $\SU(2)$, the operator space $\mathcal{L}(V_j) \cong V_j \otimes V_j^*$ decomposes multiplicity-freely as
+\begin{equation}
+  \mathcal{L}(V_j) \cong \bigoplus_{a=0}^n W_a, \qquad \dim W_a = 2a+1,
+\end{equation}
+where $W_a$ is spanned by an orthonormal basis of irreducible spherical tensor operators $\{T^a_m\}_{m=-a}^a$ satisfying $\Tr((T^a_m)^\dagger T^{a'}_{m'}) = \delta_{a,a'}\delta_{m,m'}$. Crucially, the restriction of all $n$-qubit Pauli operators of Hamming weight at most $w$ to $\Sym^n(\mathbb{C}^2)$ spans $\bigoplus_{a=0}^w W_a$~\cite{Kubischta2026macwilliams,Teixeira2026orthogonal}. Consequently, by the Knill--Laflamme criterion~\cite{Knill1997theory}, a rank-$K$ orthogonal projector $P = P^\dagger = P^2$ on $V_j$ defines a quantum code of distance $d$ if and only if
+\begin{equation}
+  P T^a_m P = \frac{\Tr(P T^a_m)}{K}\, P \qquad \forall\, 1 \le a \le d-1,\; |m| \le a.
+  \label{eq:kl-spherical}
+\end{equation}
+
+Following Rains~\cite{Rains1998quantum} and Kubischta--Teixeira~\cite{Kubischta2026macwilliams}, define the intrinsic $\SU(2)$ quantum weight enumerators of $P$:
+\begin{align}
+  A_a(P) &:= \frac{1}{K^2} \sum_{m=-a}^{a} \bigl|\Tr(P T^a_m)\bigr|^2, \\
+  B_b(P) &:= \frac{1}{K} \sum_{m=-b}^{b} \Tr\bigl(P (T^b_m)^\dagger P T^b_m\bigr).
+\end{align}
+Both vectors are nonnegative ($A_a, B_b \ge 0$), with $A_0 = B_0 = \frac{1}{n+1}$ (since $T^0_0 = I/\sqrt{n+1}$) and $\sum_{a=0}^n A_a = \frac{1}{K}$, $\sum_{b=0}^n B_b = K$ by completeness of $\{T^a_m\}$. By Cauchy--Schwarz on~\eqref{eq:kl-spherical}, $B_b \ge A_b$ for all $0 \le b \le n$, with equality $B_b = A_b$ for $1 \le b \le d-1$ whenever $d(\mathcal{Q}) \ge d$.
+
+Teixeira~\cite{Teixeira2026orthogonal} proved that $B$ and $A$ are related by the closed-form intrinsic $\SU(2)$ MacWilliams identity
+\begin{equation}
+  B_b = K \sum_{a=0}^n M_{b,a}\, A_a,
+  \label{eq:macwilliams}
+\end{equation}
+where $M \in \mathbb{Q}^{(n+1)\times(n+1)}$ is the finite Racah transform
+\begin{equation}
+  M_{b,a} = \frac{2b+1}{n+1}\,{}_4F_3\!\left(\begin{matrix}-b,\, b+1,\, -a,\, a+1 \\ 1,\, -n,\, n+2\end{matrix};\, 1\right).
+  \label{eq:racah-matrix}
+\end{equation}
+The matrix $M$ is an exact rational involution, $M^2 = I_{n+1}$, and satisfies detailed balance $(2a+1) M_{b,a} = (2b+1) M_{a,b}$.
+
+\section{Elementary Exclusion for $1 \le n \le 4$}
+\label{sec:small-n}
+
+\begin{proposition}
+\label{prop:small-n}
+No $((n, K, d))$ permutation-invariant qubit code with $K \ge 2$ exists for any $1 \le n \le d-1$. In particular, for $K=2$ and $d=5$, no code exists for $1 \le n \le 4$.
+\end{proposition}
+
+\begin{proof}
+Since $n \le d-1$, the Knill--Laflamme equality $B_b = A_b$ holds for every $1 \le b \le n$, and trivially $B_0 = A_0 = \frac{1}{n+1}$. Summing over all $0 \le b \le n$ gives
+\begin{equation}
+  \frac{1}{K} = \sum_{a=0}^n A_a = \sum_{b=0}^n B_b = K,
+\end{equation}
+hence $K^2 = 1$ and $K = 1$, contradicting $K \ge 2$.
+\end{proof}
+
+\section{Exact Rational Farkas Certificates for $5 \le n \le 17$}
+\label{sec:farkas}
+
+For $n \ge d = 5$ and $K = 2$, any $((n,2,5))$ PI code yields a nonnegative vector $A = (A_0,\dots,A_n) \in \mathbb{R}_{\ge 0}^{n+1}$ satisfying the linear system
+\begin{align}
+  A_0 &= \frac{1}{n+1}, \qquad \sum_{a=0}^n A_a = \frac{1}{K}, \label{eq:lp-norm} \\
+  K(MA)_b - A_b &= 0 \qquad (1 \le b \le d-1), \label{eq:lp-eq} \\
+  K(MA)_b - A_b &\ge 0 \qquad (d \le b \le n). \label{eq:lp-ineq}
+\end{align}
+
+\begin{theorem}[Exact Rational LP Exclusion]
+\label{thm:farkas}
+For every integer $5 \le n \le 17$, there exists an explicit rational dual tuple $(\alpha, \beta, \gamma_1, \dots, \gamma_4, \mu_5, \dots, \mu_n)$ with $\alpha, \beta, \gamma_b \in \mathbb{Q}$ and $\mu_b \in \mathbb{Q}_{\ge 0}$ such that:
+\begin{enumerate}
+  \item Every primal coefficient
+  \begin{equation}
+    c_a := \alpha\,\delta_{a,0} + \beta + \sum_{b=1}^{4} \gamma_b (2 M_{b,a} - \delta_{b,a}) + \sum_{b=5}^{n} \mu_b (\delta_{b,a} - 2 M_{b,a})
+  \end{equation}
+  satisfies $c_a \ge 0$ for all $0 \le a \le n$; and
+  \item The dual right-hand side satisfies
+  \begin{equation}
+    \mathrm{rhs} := \frac{\alpha}{n+1} + \frac{\beta}{2} < 0.
+  \end{equation}
+\end{enumerate}
+Consequently, no $((n,2,5))$ PI qubit code exists for $5 \le n \le 17$.
+\end{theorem}
+
+\begin{proof}
+Suppose $A \ge 0$ satisfies~\eqref{eq:lp-norm}--\eqref{eq:lp-ineq}. Taking the linear combination of~\eqref{eq:lp-norm} with multipliers $\alpha, \beta$,~\eqref{eq:lp-eq} with $\gamma_b$, and the negated inequalities~\eqref{eq:lp-ineq} with $\mu_b \ge 0$ gives
+\begin{equation}
+  0 \le \sum_{a=0}^n c_a A_a = \frac{\alpha}{n+1} + \frac{\beta}{2} - \sum_{b=5}^n \mu_b (B_b - A_b) \le \mathrm{rhs} < 0,
+\end{equation}
+a contradiction. All 13 rational certificates are stored in \texttt{research/QOP-A727/farkas\_t2\_n5\_to\_17.json} and checked in pure exact integer/rational arithmetic (\texttt{fractions.Fraction}, zero floating-point operations) by \texttt{verify\_farkas.py}, which simultaneously verifies exact involutivity $M^2 = I_{n+1}$ over $\mathbb{Q}$ for every $n$. Summary values are listed in Table~\ref{tab:farkas}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Summary of the 13 exact rational Farkas infeasibility certificates ($K=2$, $d=5$, $5 \le n \le 17$) verified in \texttt{verify\_farkas.py}.}
+\label{tab:farkas}
+\footnotesize
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$n$ & $\alpha$ & $\beta$ & $\mathrm{rhs} = \frac{\alpha}{n+1} + \frac{\beta}{2}$ \\
+\midrule
+5  & $-1732$ & $1726/3$ & $-1$ \\
+6  & $-84$ & $22$ & $-1$ \\
+7  & $-104$ & $24$ & $-1$ \\
+8  & $-20088/197$ & $4070/197$ & $-1$ \\
+9  & $-2936/25$ & $2686/125$ & $-1$ \\
+10 & $-8778/61$ & $1474/61$ & $-1$ \\
+11 & $-120096/617$ & $18782/617$ & $-1$ \\
+12 & $-1248/5$ & $182/5$ & $-1$ \\
+13 & $-112896/361$ & $15406/361$ & $-1$ \\
+14 & $-121500/271$ & $15658/271$ & $-1$ \\
+15 & $-516946633/760413$ & $13070187/157514$ & $-\frac{958205546257}{958205546256}$ \\
+16 & $-56100/43$ & $6514/43$ & $-1$ \\
+17 & $-4216014953/546906$ & $51268044/59995$ & $-\frac{590609258459}{590609258460}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $n = 18$, the 1-copy LP~\eqref{eq:lp-norm}--\eqref{eq:lp-ineq} becomes feasible, so 1-copy weight enumerators alone cannot exclude $((18,2,5))$. (For higher $t$, the same exact Farkas pipeline in our repository certifies $n_{\min}^{\mathrm{PI}}(3) \ge 32$, $n_{\min}^{\mathrm{PI}}(4) \ge 51$, and $n_{\min}^{\mathrm{PI}}(5) \ge 74$.)
+
+\section{3-Copy $\SU(2)$-Equivariant SDP Exclusion for $n = 18$}
+\label{sec:sdp18}
+
+To rule out $n = 18$ ($j = 9$, $\dim V_j = 19$) across all complex rank-$2$ projectors $P$ on $V_9$, we lift the Knill--Laflamme problem to three copies $V_9^{\otimes 3}$ and exploit full $\SU(2) \times S_3$ equivariance together with the rank-$2$ exterior-power identity and copy-3 time-reversal partial transposition.
+
+\subsection{Canonical 3-Copy $\SU(2)$ Decomposition and Moment Tuple}
+\label{subsec:3copy-decomp}
+
+First, $V_j^{\otimes 2} = \bigoplus_{J_{12}=0}^{n} V_{J_{12}}$ is multiplicity-free. Coupling the third copy $V_j$ gives the isotypic decomposition
+\begin{equation}
+  V_j^{\otimes 3} = \bigoplus_{J \in \mathcal{J}} \mathbb{C}^{m_J} \otimes V_J,
+  \label{eq:3copy-iso}
+\end{equation}
+where for $n = 18$, $\mathcal{J} = \{0, 1, \dots, 27\}$ ($28$ integer total-spin sectors, indexed in code by $J_2 = 2J \in \{0, 2, \dots, 54\}$). The multiplicity space $\mathbb{C}^{m_J}$ is canonically indexed by the intermediate spin $J_{12} \in \{\lvert J - j \rvert, \dots, \min(n, J + j)\}$ using the real Condon--Shortley Clebsch--Gordan basis of highest-weight vectors $V^{(J)} \in \mathbb{R}^{19^3 \times m_J}$. Importantly, no singular value decomposition (SVD) or solver-dependent basis choice is used anywhere.
+
+For any rank-$K$ projector $P$ on $V_j$ (with $Q := I - P$), the $\SU(2)$-twirl
+\begin{equation}
+  \mathcal{T}_3(X) := \int_{\SU(2)} U^{\otimes 3} X (U^\dagger)^{\otimes 3}\, dU
+\end{equation}
+maps $P^{\otimes 3}$ to a block-diagonal operator $\bigoplus_{J \in \mathcal{J}} R_J \otimes I_{2J+1}$, where $R_J \in \mathbb{C}^{m_J \times m_J}$ is Hermitian PSD and satisfies $\sum_{J \in \mathcal{J}} (2J+1)\Tr(R_J) = \Tr(P^{\otimes 3}) = K^3$. Since $P^{\otimes 3}$ is invariant under complex conjugation of the $\SU(2)$-twirl's real part in the real Clebsch--Gordan basis (equivalently, averaging $P^{\otimes 3}$ with its transpose in the real basis preserves all PSD, $\SU(2)$, $S_3$, and KL constraints), we take the real symmetric matrices $R_J^{\mathrm{Re}} := \operatorname{Re}(R_J) \succeq 0$. Together with the 2-copy moments $r_{J_{12}} := \Tr(\Pi_{J_{12}} P^{\otimes 2}) \ge 0$ ($0 \le J_{12} \le n$) and 1-copy enumerators $A_a := A_a(P) \ge 0$ ($0 \le a \le n$), every valid code defines a real moment tuple
+\begin{equation}
+  x := \bigl(\{R_J^{\mathrm{Re}}\}_{J \in \mathcal{J}},\; \{r_{J_{12}}\}_{J_{12}=0}^n,\; \{A_a\}_{a=0}^n\bigr).
+\end{equation}
+
+\begin{lemma}[A Priori Euclidean Norm Bound]
+\label{lem:norm-bound}
+For any complex rank-$2$ orthogonal projector $P$ on $V_j$, the real 3-copy moment tuple $x$ satisfies
+\begin{equation}
+  \|x\|_2 \le \sqrt{64 + 16 + 0.25} = \sqrt{80.25} < 9.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Each $R_J^{\mathrm{Re}} \succeq 0$, so $\|R_J^{\mathrm{Re}}\|_F^2 = \Tr\bigl((R_J^{\mathrm{Re}})^2\bigr) \le (\Tr R_J^{\mathrm{Re}})^2$. Summing over $J \in \mathcal{J}$ and using $2J+1 \ge 1$ and $\Tr(R_J^{\mathrm{Re}}) = \Tr(R_J) \ge 0$:
+\begin{align}
+  \sum_{J \in \mathcal{J}} \|R_J^{\mathrm{Re}}\|_F^2
+  &\le \left(\sum_{J \in \mathcal{J}} \Tr R_J\right)^2
+   \le \left(\sum_{J \in \mathcal{J}} (2J+1)\Tr R_J\right)^2 \nonumber\\
+  &= \bigl(\Tr(P^{\otimes 3})\bigr)^2 = K^6 = 64.
+\end{align}
+Similarly, $r_{J_{12}} \ge 0$ with $\sum_{J_{12}=0}^n r_{J_{12}} = \Tr(P^{\otimes 2}) = K^2 = 4$ gives $\sum_{J_{12}} r_{J_{12}}^2 \le 16$, and $A_a \ge 0$ with $\sum_{a=0}^n A_a = 1/K = 1/2$ gives $\sum_a A_a^2 \le 1/4 = 0.25$. Adding the three bounds yields $\|x\|_2^2 \le 80.25 < 81$.
+\end{proof}
+
+\subsection{Linear, Symmetry, and PSD Constraints}
+\label{subsec:3copy-constraints}
+
+In each sector $J \in \mathcal{J}$, let $P_{12}^{(J)}, P_{23}^{(J)}, P_{13}^{(J)}, P_{123}^{(J)}, P_{132}^{(J)} \in O(m_J)$ denote the orthogonal permutation matrices of $S_3$ acting on $\mathbb{C}^{m_J}$ via the canonical basis $V^{(J)}$. Every complex $((18,2,5))$ code satisfies:
+
+\paragraph{1. $S_3$ symmetry and $\Lambda^3(\mathbb{C}^2) = 0$.}
+Because $P^{\otimes 3}$ is $S_3$-invariant, $g R_J^{\mathrm{Re}} g^T = R_J^{\mathrm{Re}}$ for all $g \in S_3$. Moreover, because $\rank(P) = 2 < 3$, the image of $P^{\otimes 3}$ has zero overlap with the totally antisymmetric subspace $\Lambda^3(V_j)$:
+\begin{equation}
+  \Pi_{\mathrm{asym3}}^{(J)} := \frac{I - P_{12}^{(J)} - P_{23}^{(J)} - P_{13}^{(J)} + P_{123}^{(J)} + P_{132}^{(J)}}{6},
+\end{equation}
+so $R_J^{\mathrm{Re}} = \Pi_{\mathrm{keep}}^{(J)} R_J^{\mathrm{Re}} \Pi_{\mathrm{keep}}^{(J)}$ where $\Pi_{\mathrm{keep}}^{(J)} := I - \Pi_{\mathrm{asym3}}^{(J)}$.
+
+\paragraph{2. 3-copy Knill--Laflamme triple identities.}
+For every triple $(a,b,c)$ with $1 \le a \le d-1 = 4$, $0 \le b \le n$, and $|a-b| \le c \le \min(n, a+b)$, contracting~\eqref{eq:kl-spherical} against the $\SU(2)$-invariant coupling $\sum_{m_a,m_b,m_c} C^{c,m_c}_{a,m_a;b,m_b}\, T^a_{m_a} \otimes T^b_{m_b} \otimes T^c_{m_c}$ on $P^{\otimes 3}$ yields a linear equality in $\{R_J^{\mathrm{Re}}\}$ via the cycle operator $P_{123}^{(J)} - \frac{1}{K} P_{23}^{(J)}$.
+
+\paragraph{3. Partial-trace, partial-swap, and 2-copy/1-copy consistency.}
+Tracing out copy 3 relates the diagonal of $R_J^{\mathrm{Re}}$ to $K r_{J_{12}}$; applying the swap $F_{12}$ (whose eigenvalue on $V_{J_{12}}$ is $(-1)^{n-J_{12}}$) relates $P_{23}^{(J)}$-conjugated moments to $r_{J_{12}}$; and the 2-copy spin-tensor eigenvalues $\omega_{a,J_{12}} = \sum_m \langle \psi_{J_{12}} | (T^a_m \otimes T^a_m) | \psi_{J_{12}} \rangle$ link $r$ to $A$ via $\sum_{J_{12}} \omega_{a,J_{12}} r_{J_{12}} = K^2 A_a$ and $\sum_{J_{12}} (-1)^{n-J_{12}} r_{J_{12}} = K$, alongside the MacWilliams equalities/inequalities~\eqref{eq:lp-norm}--\eqref{eq:lp-ineq}.
+
+\paragraph{4. Eight PSD blocks per sector ($224$ blocks total).}
+In each sector $J \in \mathcal{J}$, the four standard tensor-product moments
+\begin{align}
+  X_0^{(J)} &= R_{PPP}^{(J)}, \quad X_1^{(J)} = R_{PPQ}^{(J)}, \nonumber\\
+  X_2^{(J)} &= R_{PQQ}^{(J)}, \quad X_3^{(J)} = R_{QQQ}^{(J)}
+\end{align}
+are affine functions of $x$ (via $Q = I - P$, where $\mathcal{T}_3(P \otimes I \otimes I)$ has multiplicity matrix $\frac{K}{n+1} I_{m_J}$) and must be positive semidefinite.
+
+In addition, let $\widetilde{T}_3$ denote the $\SU(2)$-covariant time-reversal partial transpose on copy~3, defined on $V_j$ by $\widetilde{T}(Y) := \Theta Y^T \Theta^\dagger$ where $\Theta$ is the antiunitary spin-flip operator ($\Theta |w\rangle = (-1)^w |n-w\rangle$). Because $P, Q \succeq 0$ are positive semidefinite, $\widetilde{T}_3(P^{\otimes 3}) = P \otimes P \otimes \widetilde{T}(P) \succeq 0$, and likewise for $PPQ, PQQ, QQQ$. Thus the four transformed blocks
+\begin{equation}
+  X_{b+4}^{(J)} := \widetilde{T}_3\bigl(X_b\bigr)^{(J)} \succeq 0 \qquad (b \in \{0,1,2,3\},\; J \in \mathcal{J})
+\end{equation}
+provide $4 \times 28 = 112$ additional PSD constraints, for $8 \times 28 = 224$ PSD blocks in total.
+
+\subsection{Exact Wigner $6j$ Pullback of $\widetilde{T}_3$}
+\label{subsec:6j-pullback}
+
+In the canonical coupled basis $|(J_{12}, j) J, M\rangle$, the $\SU(2)$-covariant copy-3 time-reversal partial transpose $\widetilde{T}_3$ acts linearly across total-spin sectors $J_{\mathrm{src}} \to J_{\mathrm{dst}}$ by recoupling copy~3 through the Racah Wigner $6j$ symbol:
+\begin{equation}
+  \bigl[\widetilde{T}_3(X)\bigr]^{(J_{\mathrm{dst}})}_{J_{12}, J'_{12}}
+  = \sum_{J_{\mathrm{src}} \in \mathcal{J}}
+    C^{(J_{\mathrm{dst}}, J_{\mathrm{src}})}_{J_{12}, J'_{12}}\,
+    X^{(J_{\mathrm{src}})}_{J_{12}, J'_{12}},
+\end{equation}
+where for any $J_{12}, J'_{12}$ shared by sectors $J_{\mathrm{dst}}$ and $J_{\mathrm{src}}$,
+\begin{equation}
+  C^{(J_{\mathrm{dst}}, J_{\mathrm{src}})}_{J_{12}, J'_{12}}
+  = (2J_{\mathrm{src}} + 1)\,(-1)^n
+    \begin{Bmatrix}
+      J_{12} & n/2 & J_{\mathrm{dst}} \\
+      J'_{12} & n/2 & J_{\mathrm{src}}
+    \end{Bmatrix}.
+  \label{eq:6j-kernel}
+\end{equation}
+Consequently, for any symmetric dual matrices $Z_{b+4}^{(J_{\mathrm{dst}})} \succ 0$ paired with $X_{b+4}^{(J_{\mathrm{dst}})}$, the adjoint pullback onto the primal block $X_b^{(J_{\mathrm{src}})}$ ($b \in \{0,1,2,3\}$) is the exact Hadamard-weighted sum
+\begin{equation}
+  Z_{\mathrm{eff}}^{(b, J_{\mathrm{src}})}
+  = Z_b^{(J_{\mathrm{src}})}
+  + \sum_{J_{\mathrm{dst}} \in \mathcal{J}}
+    \sym\!\left(C^{(J_{\mathrm{dst}}, J_{\mathrm{src}})} \odot \left.Z_{b+4}^{(J_{\mathrm{dst}})}\right|_{\mathrm{common}}\right),
+  \label{eq:pullback}
+\end{equation}
+where $\sym(M) = \frac{1}{2}(M + M^T)$ and $\left.\cdot\right|_{\mathrm{common}}$ restricts to the common intermediate spins $J_{12}$ shared by $J_{\mathrm{dst}}$ and $J_{\mathrm{src}}$.
+
+\subsection{Strictly Interior Dual Certificate and Backward-Error Audit}
+\label{subsec:dual-cert}
+
+\begin{theorem}[Certified SDP Exclusion at $n = 18$]
+\label{thm:n18}
+No $((18,2,5))$ permutation-invariant qubit code exists over $\Sym^{18}(\mathbb{C}^2)$.
+\end{theorem}
+
+\begin{proof}
+Let $(w_{\mathrm{KL}}, y_{\mathrm{rest}}, z_{\mathrm{in}}, \{Z_k\}_{k=1}^{224})$ be the explicit dual certificate stored in \texttt{research/QOP-A727/n18\_dual\_cert.json.gz}. For any feasible physical moment tuple $x$, pairing the primal equality, inequality, and PSD constraints with this dual yields
+\begin{align}
+  0 &\le \sum_{k=1}^{224} \langle Z_k, X_k(x) \rangle + \langle z_{\mathrm{in}}, s_{\mathrm{in}}(x) \rangle \nonumber\\
+    &= \mathrm{rhs} + \langle \mathrm{res}, x \rangle
+     \le \mathrm{rhs} + \|x\|_2 \|\mathrm{res}\|_2,
+  \label{eq:dual-contradiction}
+\end{align}
+where $\mathrm{res} = \bigl(\{\Pi_{S_3}\Pi_{\mathrm{keep}} E_R^{(J)} \Pi_{\mathrm{keep}}\}_{J \in \mathcal{J}},\, e_r,\, e_A\bigr)$ is the unreduced stationarity residual projected onto the canonical $S_3$-invariant $\Lambda^3$-free subspace.
+
+The standalone verifier \texttt{research/QOP-A727/verify\_n18\_sdp.py} reconstructs every primal operator from scratch in pure CPU arithmetic without any SDP solver and verifies:
+\begin{enumerate}
+  \item \emph{Scalar cone:} $\min(z_{\mathrm{in}}) = 9.188 \times 10^{-13} \ge 0$.
+  \item \emph{Strict positive definiteness of all $224$ PSD blocks:} Every block $Z_k$ passes Cholesky factorization $Z_k = L_k L_k^T$ with $\min_k \lambda_{\min}(Z_k) = 1.000 \times 10^{-11}$. Using Higham's backward-error bound~\cite{Higham2002accuracy},
+  \begin{equation}
+    \delta_{\mathrm{chol},k} = \|Z_k - L_k L_k^T\|_F + \gamma_{m_J+1}\bigl(\|Z_k\|_F + \|L_k\|_F^2\bigr)
+  \end{equation}
+  (where $\gamma_m = m u / (1 - m u)$, $u = 2^{-53}$), every block satisfies $\delta_{\mathrm{chol},k} \ll \lambda_{\min}(Z_k)$, certifying $Z_k \succ 0$ in exact real arithmetic.
+  \item \emph{Wigner $6j$ and IEEE-754 perturbation audit:} All $43{,}591$ Racah $6j$ evaluations in~\eqref{eq:6j-kernel} are audited against exact rational Racah sums with 50-digit \texttt{Decimal} square roots, confirming $\max |\Delta W_{6j}| \le 3.971 \times 10^{-15}$. Propagating this bound together with Higham inner-product rounding factors gives explicit upper bounds $\delta_{\mathrm{rhs}}$ and $\delta_{\mathrm{res}}$ on floating-point rounding in $\mathrm{rhs}$ and $\|\mathrm{res}\|_2$.
+  \item \emph{Strict contradiction:} The verifier obtains
+  \begin{align}
+    \mathrm{rhs} &= -6.799148 \times 10^{-5} < 0, \\
+    \|\mathrm{res}\|_2 &= 4.614 \times 10^{-11}.
+  \end{align}
+  By Lemma~\ref{lem:norm-bound}, $\|x\|_2 < 9$, so
+  \begin{equation}
+    9\|\mathrm{res}\|_2 = 4.153 \times 10^{-10} \ll 6.799148 \times 10^{-5} = -\mathrm{rhs},
+  \end{equation}
+  a nominal safety margin of $163{,}734.8\times$ that remains $> 10^5\times$ after adding $9\delta_{\mathrm{res}} + \delta_{\mathrm{rhs}}$. Passing \texttt{--mpmath} additionally cross-checks all $224$ Cholesky factorizations and the $\mathrm{rhs}$ accumulation at 50 decimal digits of precision.
+\end{enumerate}
+Hence~\eqref{eq:dual-contradiction} yields $0 < 0$, a contradiction.
+\end{proof}
+
+As an independent sanity check against false-positive exclusion, the same 3-copy $\SU(2)$-equivariant primal formulation was calibrated on two true permutation-invariant codes: the $((7,2,3))$ Pollatsek--Ruskai code (attaining feasibility with $\min t = 6.329 \times 10^{-11}$) and the complex $((19,2,5))$ code (attaining feasibility with $\min t = 3.029 \times 10^{-12}$).
+
+\section{Existence at $n = 19$}
+\label{sec:n19}
+
+Upper-bound existence $n_{\min}^{\mathrm{PI}}(2) \le 19$ is established analytically by Aydin, Alekseyev, and Barg~\cite{Aydin2024familyof}, who construct an explicit family of permutation-invariant codes containing a $((19,2,5))$ code. In addition, our repository includes an explicit complex $((19,2,5))$ code witness \texttt{research/QOP-A727/n19\_witness.json} represented by a $20 \times 2$ complex Dicke-coefficient matrix $Q$ on $\Sym^{19}(\mathbb{C}^2)$. The standalone checker \texttt{verify\_n19\_code.py} constructs all $24$ orthonormal spherical tensor operators $T^a_m$ for $1 \le a \le 4$ ($3 + 5 + 7 + 9 = 24$ operators) and verifies both basis orthonormality ($\|Q^\dagger Q - I_2\|_{\max} < 10^{-13}$) and all $24$ Knill--Laflamme conditions~\eqref{eq:kl-spherical} ($\max_{a,m}\|Q^\dagger T^a_m Q - \frac{1}{2}\Tr(Q^\dagger T^a_m Q) I_2\|_F < 10^{-12}$).
+
+Combining Proposition~\ref{prop:small-n}, Theorem~\ref{thm:farkas}, Theorem~\ref{thm:n18}, and existence at $n=19$ completes the proof of Theorem~\ref{thm:main}.
+
+\section{Discussion and Outlook}
+\label{sec:discussion}
+
+We have established $n_{\min}^{\mathrm{PI}}(2) = 19$ unconditionally over all complex two-dimensional subspaces of $\Sym^n(\mathbb{C}^2)$, closing \texttt{QOP-A727} and confirming the $t=2$ case of Conjecture~3.1 of Bond et al.~\cite{Bond2026permutation}. Methodologically, our proof illustrates a clean division of labor: Teixeira's exact rational Racah MacWilliams LP handles almost the entire range ($n \le 17$) in milliseconds of pure integer arithmetic, while the final gap at $n = 18$ is closed by a 3-copy $\SU(2)$-equivariant SDP whose key ingredients are the rank-$2$ identity $\Lambda^3(\mathbb{C}^2) = 0$ and the copy-3 time-reversal partial transpose $\widetilde{T}_3$.
+
+For $t = 3$ ($d = 7$), our exact rational Farkas certificates establish $n_{\min}^{\mathrm{PI}}(3) \ge 32$, leaving a five-integer gap $32 \le n \le 36$ below the conjectured value $3(3)^2 + 3(3) + 1 = 37$. Extending the 3-copy $\SU(2)$-equivariant SDP framework developed here to $t = 3$ is a natural next step toward resolving Conjecture~3.1 for $t = 3$.
+
+\section*{Data and Code Availability}
+
+All certificates, witnesses, and standalone verification scripts are publicly available at \url{https://github.com/davidlueng986-alt/physics-open-to-closed} under \texttt{research/QOP-A727/}. The entire proof can be independently verified on a standard CPU via:
+\begin{verbatim}
+python research/QOP-A727/verify_farkas.py
+python research/QOP-A727/verify_n18_sdp.py --mpmath
+python research/QOP-A727/verify_n19_code.py
+\end{verbatim}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}
