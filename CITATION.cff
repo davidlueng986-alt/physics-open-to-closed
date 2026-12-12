@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use these certificates, verification scripts, or results in your research, please cite this repository."
+type: software
+title: "Physics Open-to-Closed: Verified Certificates and Proofs for Open Problems in Quantum Information and Theoretical Physics"
+authors:
+  - family-names: Liang
+    given-names: Wan Yiu David
+    email: davidliang986@gmail.com
+repository-code: "https://github.com/davidlueng986-alt/physics-open-to-closed"
+url: "https://github.com/davidlueng986-alt/physics-open-to-closed"
+license: MIT
+date-released: "2026-12-12"
+keywords:
+  - quantum error correction
+  - permutation-invariant quantum codes
+  - MacWilliams identities
+  - semidefinite programming
+  - computer-assisted proofs
+  - SU(2) representation theory
+abstract: >-
+  Reproducible verification suites, exact rational Farkas certificates, and
+  SU(2)-equivariant semidefinite programming dual certificates for open problems
+  in quantum information and theoretical physics, including the complete proof
+  that the minimal block length of two-error-correcting permutation-invariant
+  qubit codes is n_min^PI(2) = 19 (QOP-A727).

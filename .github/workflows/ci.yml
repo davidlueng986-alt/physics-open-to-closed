@@ -16,7 +16,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install dependencies
-        run: python -m pip install --upgrade pip pyyaml numpy scipy sympy
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
       - name: Validate registry
         run: python scripts/build_registry.py --check
       - name: Run problem verification suites
@@ -27,3 +29,5 @@ jobs:
               python "$script"
             fi
           done
+      - name: Run arbitrary-precision mpmath cross-check for QOP-A727 n=18 SDP
+        run: python research/QOP-A727/verify_n18_sdp.py --mpmath
